@@ -1,0 +1,2 @@
+# Literals that are not user-facing and trip the claims lint: exact literal, a tab, the reason.
+# Reviewed by the integrator. Never a user-facing string.

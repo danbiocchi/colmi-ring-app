@@ -1,0 +1,427 @@
+{
+ "capture": "synthetic-after-fw-sync.jsonl",
+ "address": "AA:BB:CC:DD:E0:07",
+ "name": "COLMI Ring 2",
+ "hardware": "RT09CR2_V3.0",
+ "firmware": "RT09CR2_3.00.03_260929",
+ "model": "R09",
+ "now": "2024-12-02T16:01:04",
+ "today": "2024-12-02",
+ "utc_offset_min": -300,
+ "totals": {
+  "activity": 3,
+  "hr": 0,
+  "stress": 0,
+  "spo2": 0,
+  "hrv": 0,
+  "temperature": 0,
+  "sleep": 0
+ },
+ "totals_by_metric": {
+  "calories": 1,
+  "distance_m": 1,
+  "steps": 1
+ },
+ "requests": [
+  {
+   "kind": "phone_name",
+   "char": "v1",
+   "tx": "04020a47420000000000000000000099",
+   "permitted": true,
+   "params": {},
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "04000000000000000000000000000004"
+    }
+   ],
+   "describe": [
+    "phone-name reply"
+   ]
+  },
+  {
+   "kind": "set_time",
+   "char": "v1",
+   "tx": "01241202160104000000000000000054",
+   "permitted": true,
+   "params": {},
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "2ff40000000000000000000000000023"
+    },
+    {
+     "char": "v1",
+     "hex": "01010000020000000001002000003055"
+    }
+   ],
+   "describe": [
+    "packet-size indicator",
+    "set-time reply, capabilities: temperature, hrv, stress"
+   ],
+   "capabilities": {
+    "supports_temperature": true,
+    "realtek_mcu": false,
+    "supports_hrv": true,
+    "supports_stress": true,
+    "raw_hex": "01010000020000000001002000003055"
+   }
+  },
+  {
+   "kind": "activity",
+   "char": "v1",
+   "tx": "43000f005f01000000000000000000b2",
+   "permitted": true,
+   "params": {
+    "daysAgo": 0
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "43f00101000000000000000000000035"
+    },
+    {
+     "char": "v1",
+     "hex": "432412023c0001cb0c2b033f020000fe"
+    }
+   ],
+   "describe": [
+    "activity history: header",
+    "activity history: slot 60, packet 1 of 1"
+   ],
+   "fed": 2,
+   "refused": false,
+   "done": true,
+   "empty": false,
+   "warnings": [],
+   "samples": [
+    {
+     "metric": "steps",
+     "start": "2024-12-02T15:00:00",
+     "duration_s": 3600,
+     "value": 811.0
+    },
+    {
+     "metric": "calories",
+     "start": "2024-12-02T15:00:00",
+     "duration_s": 3600,
+     "value": 32.75
+    },
+    {
+     "metric": "distance_m",
+     "start": "2024-12-02T15:00:00",
+     "duration_s": 3600,
+     "value": 575.0
+    }
+   ]
+  },
+  {
+   "kind": "activity",
+   "char": "v1",
+   "tx": "43010f005f01000000000000000000b3",
+   "permitted": true,
+   "params": {
+    "daysAgo": 1
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "43ff0000000000000000000000000042"
+    },
+    {
+     "char": "v1",
+     "hex": "730c64000000000000000000000000e3"
+    }
+   ],
+   "describe": [
+    "activity history: no data",
+    "notification: battery (percent=100, charging=False)"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "activity",
+   "char": "v1",
+   "tx": "43020f005f01000000000000000000b4",
+   "permitted": true,
+   "params": {
+    "daysAgo": 2
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "43ff0000000000000000000000000042"
+    }
+   ],
+   "describe": [
+    "activity history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "hr",
+   "char": "v1",
+   "tx": "15c0d94d670000000000000000000062",
+   "permitted": true,
+   "params": {
+    "day": "2024-12-02",
+    "todayUsesNow": true
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "730c64000000000000000000000000e3"
+    },
+    {
+     "char": "v1",
+     "hex": "15ff0000000000000000000000000014"
+    }
+   ],
+   "describe": [
+    "notification: battery (percent=100, charging=False)",
+    "heart-rate history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "hr",
+   "char": "v1",
+   "tx": "1500a74b67000000000000000000006e",
+   "permitted": true,
+   "params": {
+    "day": "2024-12-01",
+    "todayUsesNow": false
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "15ff0000000000000000000000000014"
+    }
+   ],
+   "describe": [
+    "heart-rate history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "hr",
+   "char": "v1",
+   "tx": "1580554a67000000000000000000009b",
+   "permitted": true,
+   "params": {
+    "day": "2024-11-30",
+    "todayUsesNow": false
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "15ff0000000000000000000000000014"
+    }
+   ],
+   "describe": [
+    "heart-rate history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "stress",
+   "char": "v1",
+   "tx": "37000000000000000000000000000037",
+   "permitted": true,
+   "params": {},
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "37ff0000000000000000000000000036"
+    }
+   ],
+   "describe": [
+    "stress history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "spo2",
+   "char": "v2",
+   "tx": "bc2a0100ff00ff",
+   "permitted": true,
+   "params": {
+    "frameCount": 1
+   },
+   "rx": [
+    {
+     "char": "v2",
+     "hex": "bc2a0000ffff"
+    }
+   ],
+   "describe": [],
+   "samples": [],
+   "frames": [
+    "bc2a0000ffff"
+   ],
+   "crc_ok": [
+    true
+   ],
+   "assembler_warnings": [],
+   "warnings": []
+  },
+  {
+   "kind": "sleep",
+   "char": "v2",
+   "tx": "bc270100ff00ff",
+   "permitted": true,
+   "params": {
+    "frameCount": 1
+   },
+   "rx": [
+    {
+     "char": "v2",
+     "hex": "bc270100bf4000"
+    }
+   ],
+   "describe": [],
+   "sessions": [],
+   "frames": [
+    "bc270100bf4000"
+   ],
+   "crc_ok": [
+    true
+   ],
+   "assembler_warnings": [],
+   "warnings": []
+  },
+  {
+   "kind": "hrv",
+   "char": "v1",
+   "tx": "39000000000000000000000000000039",
+   "permitted": true,
+   "params": {
+    "daysAgo": 0
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "39ff0000000000000000000000000038"
+    }
+   ],
+   "describe": [
+    "HRV history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "hrv",
+   "char": "v1",
+   "tx": "3901000000000000000000000000003a",
+   "permitted": true,
+   "params": {
+    "daysAgo": 1
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "39ff0000000000000000000000000038"
+    }
+   ],
+   "describe": [
+    "HRV history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "hrv",
+   "char": "v1",
+   "tx": "3902000000000000000000000000003b",
+   "permitted": true,
+   "params": {
+    "daysAgo": 2
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "39ff0000000000000000000000000038"
+    }
+   ],
+   "describe": [
+    "HRV history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "temperature",
+   "char": "v2",
+   "tx": "bc2501003e8102",
+   "permitted": true,
+   "params": {
+    "frameCount": 3
+   },
+   "rx": [
+    {
+     "char": "v2",
+     "hex": "bc25020081b8001e"
+    },
+    {
+     "char": "v1",
+     "hex": "730c64010000000000000000000000e4"
+    }
+   ],
+   "describe": [
+    "notification: battery (percent=100, charging=True)"
+   ],
+   "samples": [],
+   "frames": [
+    "bc25020081b8001e"
+   ],
+   "crc_ok": [
+    true
+   ],
+   "assembler_warnings": [],
+   "warnings": []
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+.gradle/
+.gradle-bootstrap/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# The Gradle wrapper jar is not committed; run "gradle wrapper" once (see README).
+gradle/wrapper/gradle-wrapper.jar

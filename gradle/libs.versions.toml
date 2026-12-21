@@ -1,0 +1,59 @@
+[versions]
+# Checked 2026-12-01. AGP 9.5 requires Gradle >= 9.6.0 and JDK 17; the wrapper pins Gradle 9.7.1.
+agp = "9.5.3"
+kotlin = "2.4.21"
+# AndroidX is held at the newest releases whose AAR metadata still allows compileSdk 36.
+# Compose BOM 2026.08.00+ (Compose 1.12+) and core-ktx 1.19+ require compileSdk 37.
+composeBom = "2026.06.01"
+activityCompose = "1.13.0"
+coreKtx = "1.18.0"
+kotlinxDatetime = "0.8.0"
+kotlinxCoroutines = "1.11.0"
+junit = "6.1.3"
+kotlinxSerialization = "1.9.0"
+# CameraX for the RingLab camera (gesture "photo"). Newest release whose AAR metadata allows compileSdk 36.
+camerax = "1.7.0"
+# Test-only: JDBC sqlite for the storage schema tests on the JVM (released 2026-10-29).
+sqliteJdbc = "3.54.1.0"
+# Test-only, v0.8 screenshot harness (handoff/v08/shots/HOW.md): JVM rendering of the Compose screens.
+# Robolectric 4.18.1 runs SDK 36 with native graphics; JUnit 4 runs on the JUnit Platform through the vintage engine.
+robolectric = "4.18.1"
+robolectricAndroidAll = "16-robolectric-13921718-2-i7"
+junit4 = "4.13.2"
+
+[libraries]
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+# v0.7 design system: downloadable fonts (Hanken Grotesk, IBM Plex Mono), the icon set, @Preview. Versions from the Compose BOM.
+compose-ui-text-google-fonts = { module = "androidx.compose.ui:ui-text-google-fonts" }
+compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+camera-core = { module = "androidx.camera:camera-core", version.ref = "camerax" }
+camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqliteJdbc" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+robolectric-android-all = { module = "org.robolectric:android-all-instrumented", version.ref = "robolectricAndroidAll" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+junit-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

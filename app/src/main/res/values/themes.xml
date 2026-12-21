@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The window theme behind the Compose UI. Only what shows before the first frame and behind
+  the system bars: the colours of the screens themselves are in design/RlPalette.kt. Light values here; dark in
+  values-night. The app follows the system setting.
+-->
+<resources>
+    <color name="rl_window_bg">#F7F6F2</color>
+
+    <style name="Theme.RingLab" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/rl_window_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,153 @@
+# Builds, signs and publishes a release APK when main gets a new versionName.
+#
+# On every push to main: read versionName from app/build.gradle.kts. If the tag v<versionName> already exists,
+# stop. Otherwise run the tests, build the release APK, sign it with the release key from the repository secrets,
+# and publish a GitHub Release v<versionName> with colmi-ring-app-<versionName>.apk and SHA256SUMS (plus a build
+# provenance attestation once the repository is public). The stable file name lets Obtainium track new versions.
+#
+# Repository secrets:
+#   RELEASE_KEYSTORE_BASE64   the release keystore (.jks), base64-encoded
+#   RELEASE_KEYSTORE_PASSWORD its store password
+#   RELEASE_KEY_ALIAS         the key's alias
+#   RELEASE_KEY_PASSWORD      the key's password
+#
+# Actions are pinned to full commit SHAs (the tag each one was taken from is in the comment).
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write      # create the tag and the release
+      id-token: write      # build provenance attestation
+      attestations: write  # build provenance attestation
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0          # tags and history for the release notes
+          persist-credentials: false
+
+      - name: Read the version
+        id: version
+        run: |
+          set -euo pipefail
+          name=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          code=$(sed -n 's/^ *versionCode = \([0-9]*\)$/\1/p' app/build.gradle.kts)
+          if ! [[ "$name" =~ ^[0-9]+(\.[0-9]+){1,3}$ ]] || ! [[ "$code" =~ ^[0-9]+$ ]]; then
+            echo "::error::Could not read versionName/versionCode from app/build.gradle.kts (got '$name' / '$code')"
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$name" >/dev/null; then
+            echo "Tag v$name exists: nothing to release."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up JDK 21
+        if: steps.version.outputs.new == 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle 9.7.1
+        if: steps.version.outputs.new == 'true'
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: '9.7.1'   # the repository has no wrapper jar; the same version the wrapper pins
+          cache-disabled: true      # a release build never reads a cache another run could have written
+
+      - name: Unpack the release keystore
+        if: steps.version.outputs.new == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for v in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::The release signing secrets are not set."; exit 1; fi
+          done
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "RELEASE_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Test and build the release APK
+        if: steps.version.outputs.new == 'true'
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace :core:test :app:testDebugUnitTest :app:assembleRelease
+
+      - name: Check the signature and collect the files
+        if: steps.version.outputs.new == 'true'
+        id: files
+        env:
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/release/app-release.apk
+          test -f "$apk"
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$build_tools/apksigner" verify --verbose "$apk"
+          certs=$("$build_tools/apksigner" verify --print-certs "$apk")
+          echo "$certs"
+          # The signer label differs between build-tools versions ("Signer #1", "Signer (minSdkVersion=...)").
+          cert=$(printf '%s\n' "$certs" | sed -n 's/^.*certificate SHA-256 digest: //p' | head -1)
+          if [ -z "$cert" ]; then echo "::error::No certificate SHA-256 digest in the apksigner output."; exit 1; fi
+          mkdir dist
+          cp "$apk" "dist/colmi-ring-app-$VERSION.apk"
+          (cd dist && sha256sum "colmi-ring-app-$VERSION.apk" > SHA256SUMS)
+          echo "cert=$cert" >> "$GITHUB_OUTPUT"
+
+      - name: Attest build provenance
+        if: steps.version.outputs.new == 'true' && !github.event.repository.private
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.apk
+
+      - name: Publish the release
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.name }}
+          CODE: ${{ steps.version.outputs.code }}
+          CERT: ${{ steps.files.outputs.cert }}
+        run: |
+          set -euo pipefail
+          prev=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          {
+            if [ -n "$prev" ]; then echo "Changes since $prev:"; else echo "Changes:"; fi
+            echo
+            if [ -n "$prev" ]; then git log --no-merges --format='- %s' "$prev..HEAD"; else git log --no-merges --format='- %s'; fi
+            echo
+            echo "Version $VERSION (version code $CODE)."
+            echo
+            echo "Signing certificate SHA-256: \`$CERT\`"
+            echo
+            echo 'SHA-256 of the APK is in `SHA256SUMS`.'
+          } > notes.md
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md
+
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

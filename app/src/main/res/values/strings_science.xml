@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fixed science texts. The same texts are constants in ui/ScienceText.kt;
+  StringsScienceTest asserts both copies are equal and ClaimsLintScanTest lints them.
+-->
+<resources>
+    <string name="cannot_bp_glucose">This ring cannot measure blood pressure or blood glucose. No ring has been shown to measure them reliably. The app never asks the ring for them.</string>
+    <string name="cannot_spo2" formatted="false">Oxygen saturation is not measurable on this ring. The ring\'s software cannot report values below 93% and fills background readings with 96-99%, so its numbers say nothing about low oxygen.</string>
+    <string name="cannot_stages">Sleep stages are not measurable on this ring. The ring\'s software draws its light, deep and REM split at random, so the app shows only when you were asleep.</string>
+    <string name="cannot_stress">Stress is not measurable on this ring. The ring\'s stress and HRV numbers are made up by its software.</string>
+    <string name="vendor_banner">Vendor values. These numbers are made up or substituted by the ring\'s software. They are not measurements and the app does not use them.</string>
+    <string name="unusual_explainer">A yellow or red night means your resting heart rate was above your own usual. Most such nights have ordinary causes: alcohol, a late meal, hard training, short sleep, travel, a warm room. In one study of other devices about 1 ordinary day in 8 was flagged. Even with a much stricter rule, at the height of the pandemic only about 15 of 100 flagged days were an infection, and in ordinary times fewer. This is not validated on this ring.</string>
+    <string name="steps_hand_note">corrected with your walking ratio; hand movements can still add steps</string>
+    <string name="not_validated">Not validated on this ring</string>
+    <string name="steps_context">Studies link about 7,000 steps a day with better health; gains level off around 6,000-8,000 a day at 60 and over and 8,000-10,000 under 60. Those studies used other devices.</string>
+    <string name="energy_note" formatted="false">A rough estimate: the resting figure is typically within about 10% and can be off by more; activity is counted from steps only.</string>
+    <string name="ring_measurements_note">On this firmware the ring\'s HRV, stress and SpO2 numbers are made up by its software and the app ignores them. Heart rate and temperature are used after screening.</string>
+    <!-- v0.8 short faces: a card shows the short text, the fixed text above stays word for word behind "Why?". -->
+    <string name="not_validated_short">not validated</string>
+    <string name="unusual_short">Yellow or red: resting heart rate above your usual. Most have ordinary causes.</string>
+    <string name="unusual_causes_short">Most have ordinary causes.</string>
+    <string name="vendor_short">Made up or filled in by the ring\'s software. Not measurements; not used.</string>
+    <string name="ring_note_short">This firmware makes up HRV, stress and SpO2: not used. Heart rate and temperature: screened first.</string>
+    <string name="limits_bp_short">This ring cannot measure blood pressure or blood glucose.</string>
+    <string name="limits_spo2_short">Not measurable on this ring.</string>
+    <string name="limits_stages_short">Not measurable on this ring; the app shows only when you slept.</string>
+    <string name="limits_stress_short">Not measurable on this ring.</string>
+    <string name="raw_cannot_short">Oxygen saturation and stress are not measurable on this ring.</string>
+    <!-- Firmware 1.0 (app v0.11): shown instead of the texts above for a ring that runs a custom firmware 1.0 build. -->
+    <string name="cannot_spo2_v1">Oxygen saturation is not measurable on this ring. On firmware 1.0 the ring sends what its software library computes, or no value. That output is not validated, so the app does not use it.</string>
+    <string name="cannot_stages_v1">Sleep stages are not measurable on this ring. Firmware 1.0 stores every minute asleep as plain asleep, with no light, deep and REM split, so the app shows only when you were asleep.</string>
+    <string name="cannot_stress_v1">Stress is not measurable on this ring. On firmware 1.0 the ring\'s stress and HRV numbers are derived from heart-rate changes, not from single beats, and the app does not use them.</string>
+    <string name="vendor_banner_v1">Ring values. Before firmware 1.0 these numbers were made up or substituted by the ring\'s software. On firmware 1.0 they are not made up, but they are not validated either, and the app does not use them.</string>
+    <string name="ring_measurements_note_v1">On firmware 1.0 the ring\'s HRV and stress numbers are derived from heart-rate changes and its SpO2 numbers are not validated; the app ignores them. Heart rate and temperature are used after a plausibility check; firmware 1.0 makes no values up.</string>
+    <string name="vendor_short_v1">Not validated, and made up before firmware 1.0. Not used.</string>
+    <string name="ring_note_short_v1">Firmware 1.0: HRV, stress and SpO2 not validated, not used. Heart rate and temperature: used.</string>
+</resources>

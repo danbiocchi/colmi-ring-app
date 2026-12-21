@@ -1,0 +1,577 @@
+{
+ "capture": "synthetic-worn-sync.jsonl",
+ "address": "AA:BB:CC:DD:E0:07",
+ "name": "COLMI Ring 2",
+ "hardware": "RT09CR2_V3.0",
+ "firmware": "RT09CR2_3.00.03_260929",
+ "model": "R09",
+ "now": "2024-12-02T16:48:15",
+ "today": "2024-12-02",
+ "utc_offset_min": -300,
+ "totals": {
+  "activity": 6,
+  "hr": 8,
+  "stress": 1,
+  "spo2": 2,
+  "hrv": 0,
+  "temperature": 1,
+  "sleep": 0
+ },
+ "totals_by_metric": {
+  "calories": 2,
+  "distance_m": 2,
+  "hr": 8,
+  "skin_temp_c": 1,
+  "spo2_max": 1,
+  "spo2_min": 1,
+  "steps": 2,
+  "stress": 1
+ },
+ "requests": [
+  {
+   "kind": "phone_name",
+   "char": "v1",
+   "tx": "04020a47420000000000000000000099",
+   "permitted": true,
+   "params": {},
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "04000000000000000000000000000004"
+    }
+   ],
+   "describe": [
+    "phone-name reply"
+   ]
+  },
+  {
+   "kind": "set_time",
+   "char": "v1",
+   "tx": "012412021648150000000000000000ac",
+   "permitted": true,
+   "params": {},
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "2ff40000000000000000000000000023"
+    },
+    {
+     "char": "v1",
+     "hex": "01010000020000000001002000003055"
+    }
+   ],
+   "describe": [
+    "packet-size indicator",
+    "set-time reply, capabilities: temperature, hrv, stress"
+   ],
+   "capabilities": {
+    "supports_temperature": true,
+    "realtek_mcu": false,
+    "supports_hrv": true,
+    "supports_stress": true,
+    "raw_hex": "01010000020000000001002000003055"
+   }
+  },
+  {
+   "kind": "activity",
+   "char": "v1",
+   "tx": "43000f005f01000000000000000000b2",
+   "permitted": true,
+   "params": {
+    "daysAgo": 0
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "43f00201000000000000000000000036"
+    },
+    {
+     "char": "v1",
+     "hex": "432412023c0002b20e9d0390020000ab"
+    },
+    {
+     "char": "v1",
+     "hex": "432412024001025807ca01450100002e"
+    }
+   ],
+   "describe": [
+    "activity history: header",
+    "activity history: slot 60, packet 1 of 2",
+    "activity history: slot 64, packet 2 of 2"
+   ],
+   "fed": 3,
+   "refused": false,
+   "done": true,
+   "empty": false,
+   "warnings": [],
+   "samples": [
+    {
+     "metric": "steps",
+     "start": "2024-12-02T15:00:00",
+     "duration_s": 3600,
+     "value": 925.0
+    },
+    {
+     "metric": "calories",
+     "start": "2024-12-02T15:00:00",
+     "duration_s": 3600,
+     "value": 37.62
+    },
+    {
+     "metric": "distance_m",
+     "start": "2024-12-02T15:00:00",
+     "duration_s": 3600,
+     "value": 656.0
+    },
+    {
+     "metric": "steps",
+     "start": "2024-12-02T16:00:00",
+     "duration_s": 3600,
+     "value": 458.0
+    },
+    {
+     "metric": "calories",
+     "start": "2024-12-02T16:00:00",
+     "duration_s": 3600,
+     "value": 18.8
+    },
+    {
+     "metric": "distance_m",
+     "start": "2024-12-02T16:00:00",
+     "duration_s": 3600,
+     "value": 325.0
+    }
+   ]
+  },
+  {
+   "kind": "activity",
+   "char": "v1",
+   "tx": "43010f005f01000000000000000000b3",
+   "permitted": true,
+   "params": {
+    "daysAgo": 1
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "43ff0000000000000000000000000042"
+    }
+   ],
+   "describe": [
+    "activity history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "hr",
+   "char": "v1",
+   "tx": "15cfe44d67000000000000000000007c",
+   "permitted": true,
+   "params": {
+    "day": "2024-12-02",
+    "todayUsesNow": true
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "15001805000000000000000000000032"
+    },
+    {
+     "char": "v1",
+     "hex": "1501cfe44d670000000000000000007d"
+    },
+    {
+     "char": "v1",
+     "hex": "15020000000000000000000000000017"
+    },
+    {
+     "char": "v1",
+     "hex": "15030000000000000000000000000018"
+    },
+    {
+     "char": "v1",
+     "hex": "15040000000000000000000000000019"
+    },
+    {
+     "char": "v1",
+     "hex": "1505000000000000000000000000001a"
+    },
+    {
+     "char": "v1",
+     "hex": "1506000000000000000000000000001b"
+    },
+    {
+     "char": "v1",
+     "hex": "1507000000000000000000000000001c"
+    },
+    {
+     "char": "v1",
+     "hex": "1508000000000000000000000000001d"
+    },
+    {
+     "char": "v1",
+     "hex": "1509000000000000000000000000001e"
+    },
+    {
+     "char": "v1",
+     "hex": "150a000000000000000000000000001f"
+    },
+    {
+     "char": "v1",
+     "hex": "150b0000000000000000000000000020"
+    },
+    {
+     "char": "v1",
+     "hex": "150c0000000000000000000000000021"
+    },
+    {
+     "char": "v1",
+     "hex": "150d0000000000000000000000000022"
+    },
+    {
+     "char": "v1",
+     "hex": "150e0000000000000000000000000023"
+    },
+    {
+     "char": "v1",
+     "hex": "150f0000000000000000000000000024"
+    },
+    {
+     "char": "v1",
+     "hex": "1510000000403f3d4343394040000020"
+    },
+    {
+     "char": "v1",
+     "hex": "15110000000000000000000000000026"
+    },
+    {
+     "char": "v1",
+     "hex": "15120000000000000000000000000027"
+    },
+    {
+     "char": "v1",
+     "hex": "15130000000000000000000000000028"
+    },
+    {
+     "char": "v1",
+     "hex": "15140000000000000000000000000029"
+    },
+    {
+     "char": "v1",
+     "hex": "1515000000000000000000000000002a"
+    },
+    {
+     "char": "v1",
+     "hex": "1516000000000000000000000000002b"
+    },
+    {
+     "char": "v1",
+     "hex": "1517000000000000000000000000002c"
+    }
+   ],
+   "describe": [
+    "heart-rate history: header",
+    "heart-rate history: packet 1",
+    "heart-rate history: packet 2",
+    "heart-rate history: packet 3",
+    "heart-rate history: packet 4",
+    "heart-rate history: packet 5",
+    "heart-rate history: packet 6",
+    "heart-rate history: packet 7",
+    "heart-rate history: packet 8",
+    "heart-rate history: packet 9",
+    "heart-rate history: packet 10",
+    "heart-rate history: packet 11",
+    "heart-rate history: packet 12",
+    "heart-rate history: packet 13",
+    "heart-rate history: packet 14",
+    "heart-rate history: packet 15",
+    "heart-rate history: packet 16",
+    "heart-rate history: packet 17",
+    "heart-rate history: packet 18",
+    "heart-rate history: packet 19",
+    "heart-rate history: packet 20",
+    "heart-rate history: packet 21",
+    "heart-rate history: packet 22",
+    "heart-rate history: packet 23"
+   ],
+   "fed": 24,
+   "refused": false,
+   "done": true,
+   "empty": false,
+   "warnings": [],
+   "samples": [
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:10:00",
+     "duration_s": 300,
+     "value": 64.0
+    },
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:15:00",
+     "duration_s": 300,
+     "value": 63.0
+    },
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:20:00",
+     "duration_s": 300,
+     "value": 61.0
+    },
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:25:00",
+     "duration_s": 300,
+     "value": 67.0
+    },
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:30:00",
+     "duration_s": 300,
+     "value": 67.0
+    },
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:35:00",
+     "duration_s": 300,
+     "value": 57.0
+    },
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:40:00",
+     "duration_s": 300,
+     "value": 64.0
+    },
+    {
+     "metric": "hr",
+     "start": "2024-12-02T16:45:00",
+     "duration_s": 300,
+     "value": 64.0
+    }
+   ]
+  },
+  {
+   "kind": "hr",
+   "char": "v1",
+   "tx": "1500a74b67000000000000000000006e",
+   "permitted": true,
+   "params": {
+    "day": "2024-12-01",
+    "todayUsesNow": false
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "15ff0000000000000000000000000014"
+    }
+   ],
+   "describe": [
+    "heart-rate history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "stress",
+   "char": "v1",
+   "tx": "37000000000000000000000000000037",
+   "permitted": true,
+   "params": {},
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "3700051e00000000000000000000005a"
+    },
+    {
+     "char": "v1",
+     "hex": "37010000000000000000000000000038"
+    },
+    {
+     "char": "v1",
+     "hex": "37020000000000000000000000000039"
+    },
+    {
+     "char": "v1",
+     "hex": "3703000000000000000011000000004b"
+    },
+    {
+     "char": "v1",
+     "hex": "3704000000000000000000000000003b"
+    }
+   ],
+   "describe": [
+    "stress history: header",
+    "stress history: packet 1",
+    "stress history: packet 2",
+    "stress history: packet 3",
+    "stress history: packet 4"
+   ],
+   "fed": 5,
+   "refused": false,
+   "done": true,
+   "empty": false,
+   "warnings": [],
+   "samples": [
+    {
+     "metric": "stress",
+     "start": "2024-12-02T16:30:00",
+     "duration_s": 1800,
+     "value": 17.0
+    }
+   ]
+  },
+  {
+   "kind": "spo2",
+   "char": "v2",
+   "tx": "bc2a0100ff00ff",
+   "permitted": true,
+   "params": {
+    "frameCount": 1
+   },
+   "rx": [
+    {
+     "char": "v2",
+     "hex": "bc2a310008bf000000000000000000000000000000000000000000000000000000000000000000615e0000000000000000000000000000"
+    }
+   ],
+   "describe": [],
+   "samples": [
+    {
+     "metric": "spo2_min",
+     "start": "2024-12-02T16:00:00",
+     "duration_s": 3600,
+     "value": 94.0
+    },
+    {
+     "metric": "spo2_max",
+     "start": "2024-12-02T16:00:00",
+     "duration_s": 3600,
+     "value": 97.0
+    }
+   ],
+   "frames": [
+    "bc2a310008bf000000000000000000000000000000000000000000000000000000000000000000615e0000000000000000000000000000"
+   ],
+   "crc_ok": [
+    true
+   ],
+   "assembler_warnings": [],
+   "warnings": []
+  },
+  {
+   "kind": "sleep",
+   "char": "v2",
+   "tx": "bc270100ff00ff",
+   "permitted": true,
+   "params": {
+    "frameCount": 1
+   },
+   "rx": [
+    {
+     "char": "v2",
+     "hex": "bc270100bf4000"
+    }
+   ],
+   "describe": [],
+   "sessions": [],
+   "frames": [
+    "bc270100bf4000"
+   ],
+   "crc_ok": [
+    true
+   ],
+   "assembler_warnings": [],
+   "warnings": []
+  },
+  {
+   "kind": "hrv",
+   "char": "v1",
+   "tx": "39000000000000000000000000000039",
+   "permitted": true,
+   "params": {
+    "daysAgo": 0
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "39ff0000000000000000000000000038"
+    }
+   ],
+   "describe": [
+    "HRV history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "hrv",
+   "char": "v1",
+   "tx": "3901000000000000000000000000003a",
+   "permitted": true,
+   "params": {
+    "daysAgo": 1
+   },
+   "rx": [
+    {
+     "char": "v1",
+     "hex": "39ff0000000000000000000000000038"
+    }
+   ],
+   "describe": [
+    "HRV history: no data"
+   ],
+   "fed": 1,
+   "refused": false,
+   "done": true,
+   "empty": true,
+   "warnings": [],
+   "samples": []
+  },
+  {
+   "kind": "temperature",
+   "char": "v2",
+   "tx": "bc2501003e8102",
+   "permitted": true,
+   "params": {
+    "frameCount": 3
+   },
+   "rx": [
+    {
+     "char": "v2",
+     "hex": "bc2532006de5001e000000000000000000000000000000000000000000000000000000000000000000810000000000000000000000000000"
+    }
+   ],
+   "describe": [],
+   "samples": [
+    {
+     "metric": "skin_temp_c",
+     "start": "2024-12-02T16:30:00",
+     "duration_s": 1800,
+     "value": 32.9
+    }
+   ],
+   "frames": [
+    "bc2532006de5001e000000000000000000000000000000000000000000000000000000000000000000810000000000000000000000000000"
+   ],
+   "crc_ok": [
+    true
+   ],
+   "assembler_warnings": [],
+   "warnings": []
+  }
+ ]
+}

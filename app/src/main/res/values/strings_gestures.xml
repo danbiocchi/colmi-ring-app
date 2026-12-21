@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gesture feature strings. Kept apart from strings.xml. -->
+<resources>
+    <string name="gestures_a11y_label">RingLab gestures</string>
+    <string name="gestures_a11y_summary">Lets a ring tap scroll a feed or turn a page, and tells RingLab which app is in front.</string>
+    <string name="gestures_a11y_description">RingLab gestures turns a tap on your ring into an action on the phone. It uses this permission for two things only: to perform a swipe (next video, turn page) when you tap the ring, and to know which app is in front so the ring can act as a camera shutter in camera apps. It does not read the content of any screen and sends nothing anywhere.</string>
+    <string name="gestures_channel_name">Ring gestures</string>
+    <string name="gestures_open_camera_title">Open the RingLab camera</string>
+    <string name="gestures_open_camera_text">Tap to open the camera; ring taps take photos while it is open.</string>
+    <string name="gestures_camera_banner">Ring armed: tap your ring to take a photo</string>
+    <string name="gestures_camera_shutter">Take photo</string>
+    <string name="gestures_camera_no_permission">Camera permission is needed to take photos.</string>
+</resources>

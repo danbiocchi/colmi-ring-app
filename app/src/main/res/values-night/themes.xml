@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark values of the window theme. -->
+<resources>
+    <color name="rl_window_bg">#101418</color>
+
+    <style name="Theme.RingLab" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/rl_window_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

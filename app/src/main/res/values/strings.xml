@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ringlab</string>
+
+    <!-- Keep-connected service -->
+    <string name="channel_ring">Ring connection</string>
+    <string name="channel_ring_description">Shown while RingLab keeps the ring connected in the background.</string>
+    <string name="channel_reminders">Sync reminders</string>
+    <string name="action_pause_gestures">Pause gestures</string>
+    <string name="action_rearm">Re-arm</string>
+    <string name="resume_title">Ring gestures stopped</string>
+    <string name="resume_text">Tap to resume ring gestures.</string>
+</resources>

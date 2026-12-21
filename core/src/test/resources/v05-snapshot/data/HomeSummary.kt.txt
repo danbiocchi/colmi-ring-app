@@ -1,0 +1,112 @@
+package dev.ringlab.app.data
+
+import java.time.Duration
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
+
+/** What the home screen shows from the database (no Bluetooth needed). Plain text, ready to display. */
+data class HomeData(
+    /** "Last stored: 62 bpm, 14 min ago" */
+    val lastStored: String = "Last stored: nothing yet",
+    /** "Today: 48-115 bpm, avg 72 (117 readings)" */
+    val today: String = "Today: no stored readings",
+    /** "Live today: 58-74 bpm, avg 63 (412 readings)"; "" when there are none. */
+    val liveToday: String = "",
+    /** "Last night: 00:55 -> 07:45, asleep 6 h 47 min" */
+    val sleep: String = "Last night: no sleep stored",
+    /** "Naps today: 1, 0 h 40 min"; "" when there are none. Naps never count as last night's sleep. */
+    val naps: String = "",
+    /** The stored 5-minute readings of the last [HomeSummary.RECENT_HOURS] hours, newest first: "14:05   62  ######". */
+    val recent: List<String> = emptyList(),
+)
+
+/** Builds [HomeData]. No Android classes. */
+object HomeSummary {
+    const val RECENT_HOURS = 3L
+    const val LIVE_METRIC = "hr_live"
+    private const val HISTORY_METRIC = "hr"
+    private const val BAR_FROM_BPM = 30 // a bar starts here ...
+    private const val BAR_BPM_PER_BLOCK = 5 // ... and grows one block per this many bpm
+    private const val BAR_MAX_BLOCKS = 24
+
+    /** "just now", "14 min ago", "2 h 05 min ago", "3 days ago". */
+    fun age(minutes: Long): String = when {
+        minutes < 1 -> "just now"
+        minutes < 60 -> "$minutes min ago"
+        minutes < 48 * 60 -> "${minutes / 60} h ${"%02d".format(Locale.ROOT, minutes % 60)} min ago"
+        else -> "${minutes / (24 * 60)} days ago"
+    }
+
+    /** A text bar for one reading: one block per 5 bpm above 30, at least one. */
+    fun bar(bpm: Int): String =
+        "█".repeat(((bpm - BAR_FROM_BPM) / BAR_BPM_PER_BLOCK).coerceIn(1, BAR_MAX_BLOCKS))
+
+    /**
+     * [now] is the phone's LOCAL wall-clock time, [zone] its time zone.
+     * [deviceId] null (no ring stored yet) gives the empty texts.
+     */
+    fun build(reader: RingStoreReader, deviceId: Long?, now: LocalDateTime, zone: ZoneId): HomeData {
+        if (deviceId == null) return HomeData()
+        val nowUtc = LocalDateTime.ofInstant(now.atZone(zone).toInstant(), ZoneOffset.UTC)
+
+        // -- the newest stored reading, 5-minute history or live --
+        val newest = listOf(HISTORY_METRIC, LIVE_METRIC)
+            .mapNotNull { reader.latestSamples(deviceId, it, 1).firstOrNull() }
+            .maxByOrNull { UtcTime.parse(it.startUtc) }
+        val lastStored = if (newest == null) {
+            "Last stored: nothing yet"
+        } else {
+            val minutes = Duration.between(UtcTime.parse(newest.startUtc), nowUtc).toMinutes()
+            "Last stored: ${Summaries.num(newest.value)} bpm, ${age(minutes)}" +
+                if (newest.metric == LIVE_METRIC) " (live)" else ""
+        }
+
+        // -- today --
+        val day = Summaries.daily(reader, deviceId, now.toLocalDate(), now)
+        val today = if (day.hrCount == 0) {
+            "Today: no stored readings"
+        } else {
+            "Today: ${Summaries.num(day.hrMin)}-${Summaries.num(day.hrMax)} bpm, avg ${Summaries.num(day.hrAvg)} " +
+                "(${day.hrCount} readings" +
+                (if (day.hrMayBeEstimated > 0) ", ${day.hrMayBeEstimated} may be estimated" else "") + ")"
+        }
+        val liveToday = if (day.liveCount == 0) {
+            ""
+        } else {
+            "Live today: ${Summaries.num(day.liveMin)}-${Summaries.num(day.liveMax)} bpm, avg ${Summaries.num(day.liveAvg)} " +
+                "(${day.liveCount} readings)"
+        }
+
+        // -- last night: the sleep that ended today --
+        val night = day.sleep
+        val sleep = if (night == null) {
+            "Last night: no sleep stored"
+        } else {
+            fun hm(t: LocalDateTime) = "%02d:%02d".format(Locale.ROOT, t.hour, t.minute)
+            "Last night: ${hm(night.start)} -> ${hm(night.end)}, asleep ${night.minutesAsleep / 60} h " +
+                "${"%02d".format(Locale.ROOT, night.minutesAsleep % 60)} min"
+        }
+
+        // -- the last three hours of stored 5-minute readings, newest first --
+        val lo = UtcTime.format(nowUtc.minusHours(RECENT_HOURS).withNano(0))
+        val hi = UtcTime.format(nowUtc.plusSeconds(1).withNano(0))
+        val recent = reader.samplesBetween(deviceId, lo, hi)
+            .filter { it.metric == HISTORY_METRIC }
+            .sortedByDescending { it.startUtc }
+            .map {
+                val local = UtcTime.toLocal(it.startUtc, it.localOffsetMin)
+                val bpm = Math.round(it.value).toInt()
+                // "~" marks a reading the firmware may have invented (spec 05 section 3.4)
+                "%02d:%02d  %3d  %s".format(Locale.ROOT, local.hour, local.minute, bpm, bar(bpm)) +
+                    if (it.quality == MAY_BE_ESTIMATED) " ~" else ""
+            }
+        val naps = if (day.napCount == 0) {
+            ""
+        } else {
+            "Naps today: ${day.napCount}, ${day.napMinutes / 60} h ${"%02d".format(Locale.ROOT, day.napMinutes % 60)} min"
+        }
+        return HomeData(lastStored, today, liveToday, sleep, naps, recent)
+    }
+}

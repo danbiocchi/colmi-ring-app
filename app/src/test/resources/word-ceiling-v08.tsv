@@ -1,0 +1,116 @@
+state	screen	before	ceiling
+home	Home	190	150
+home-bluetooth-off	Home	207	165
+home-connecting	Home	193	150
+home-disconnected	Home	231	170
+home-expanded	Home	380	260
+home-nodata	Home	119	95
+home-noring	Home	110	85
+home-noring-bluetooth-off	Home	113	90
+home-noring-permission	Home	126	95
+home-sync-error	Home	199	160
+home-syncing	Home	203	160
+onboarding-1-bluetooth-off	First run (onboarding)	28	25
+onboarding-1-error	First run (onboarding)	59	50
+onboarding-1-found	First run (onboarding)	47	40
+onboarding-1-permission	First run (onboarding)	41	30
+onboarding-1-scan	First run (onboarding)	40	30
+onboarding-2-first-sync	First run (onboarding)	131	60
+onboarding-2-syncing	First run (onboarding)	86	70
+onboarding-3-legend	First run (onboarding)	116	95
+legend	How to read the marks	137	110
+pick-ring-found	Pick a ring	41	40
+pick-ring-noring	Pick a ring	34	25
+pick-ring-permission	Pick a ring	33	25
+health-calendar	Health: Calendar	227	140
+health-calendar-nodata	Health: Calendar	237	140
+health-calendar-noring	Health: Calendar	26	25
+health-trends	Health: Trends	308	190
+health-trends-nodata	Health: Trends	229	150
+health-trends-noring	Health: Trends	67	45
+health-activation	Health: Activation	145	55
+health-activation-nodata	Health: Activation	145	55
+health-activation-noring	Health: Activation	52	40
+health-tags	Health: Tags	123	80
+health-tags-nodata	Health: Tags	129	80
+health-tags-noring	Health: Tags	108	70
+health-tags-note	Health: Tags	129	90
+day-detail-gap	Day detail	162	90
+day-detail-lastnight	Day detail	270	175
+day-detail-nodata	Day detail	141	75
+day-detail-noring	Day detail	87	55
+day-detail-partial	Day detail	284	170
+day-detail-tag-editor	Day detail	262	170
+day-detail-usual	Day detail	252	165
+metric-asleep	Metric trend	93	70
+metric-energy	Metric trend	142	80
+metric-inbed	Metric trend	110	100
+metric-midsleep	Metric trend	114	75
+metric-rhr	Metric trend	97	90
+metric-rhr-3m	Metric trend	-	90
+metric-rhr-1y	Metric trend	-	90
+metric-rhr-nodata	Metric trend	98	60
+metric-rhr-noring	Metric trend	25	15
+metric-steps	Metric trend	129	95
+metric-temp	Metric trend	122	70
+live	Live	82	65
+live-disconnected	Live	89	70
+live-measuring	Live	81	70
+live-nodata	Live	67	50
+live-noring	Live	79	50
+live-noring-bluetooth-off	Live	96	65
+live-paused	Live	86	75
+live-raw-streaming	Live	83	80
+raw-signal	Raw signal	157	90
+raw-signal-error	Raw signal	170	105
+raw-signal-expanded	Raw signal	282	150
+raw-signal-noring	Raw signal	176	95
+raw-signal-streaming	Raw signal	254	175
+rings	Rings	179	150
+rings-disconnected	Rings	224	175
+rings-error	Rings	183	155
+rings-nodata	Rings	192	145
+rings-noring	Rings	136	100
+rings-noring-permission	Rings	166	120
+ring-detail	Ring details and log	215	135
+ring-detail-noring	Ring details and log	113	65
+ring-detail-plan	Ring details and log	218	135
+settings	Settings	51	45
+settings-noring	Settings	51	45
+developer	Developer	68	45
+developer-noring	Developer	77	50
+data	Data and history	4194	3995
+data-expanded	Data and history	3971	3695
+data-nodata	Data and history	433	250
+data-noring	Data and history	80	80
+gestures	Gestures	164	164
+gestures-noring	Gestures	166	166
+gestures-note	Gestures	173	173
+walk	Counted walk	143	100
+walk-nodata	Counted walk	142	100
+walk-noring	Counted walk	141	90
+references	Reference readings	180	130
+references-noring	Reference readings	109	80
+limits	Limits of this ring	444	210
+limits-noring	Limits of this ring	134	60
+profile	Profile and free days	61	55
+profile-noring	Profile and free days	77	55
+reset	Reset your usual	46	35
+reset-confirm	Reset your usual	67	45
+reset-noring	Reset your usual	46	35
+home-unusual	Home	-	195
+day-detail-red	Day detail	-	245
+day-detail-yellow	Day detail	-	245
+health-calendar-unusual	Health: Calendar	-	160
+home-released	Home	-	150
+home-released-why	Home	-	175
+ring-detail-released	Ring details and log	-	110
+rings-released	Rings	-	175
+live-released	Live	-	70
+raw-signal-released	Raw signal	-	95
+home-pick-failed	Home	-	150
+rings-pick-failed	Rings	-	175
+pick-ring-pick-failed	Pick a ring	-	50
+pick-ring-never-confirm	Pick a ring	-	70
+settings-never	Settings	-	60
+settings-never-allow	Settings	-	80
