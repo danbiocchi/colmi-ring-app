@@ -190,6 +190,11 @@ gradle wrapper --gradle-version 9.7.1 --distribution-type bin --gradle-distribut
 Without the wrapper jar, a Gradle 9.7.1 binary with a warm cache works the same:
 `gradle --offline :core:test :app:testDebugUnitTest :app:assembleDebug`.
 
+Debug builds and the release APK share the id `dev.ringlab.app` but are signed with different keys, so Android refuses
+to install one over the other. Never uninstall RingLab or clear its data to get past
+`INSTALL_FAILED_UPDATE_INCOMPATIBLE`. That deletes the app's database: `allowBackup` is off and the app cannot import a
+copy. Stop and ask the user.
+
 Never run the app against a ring as part of automated work. All unit tests use fakes; nothing in
 `./gradlew test` tasks opens Bluetooth.
 
@@ -258,7 +263,7 @@ So a release is a push to `main` with a new `versionName`. Raise `versionCode` i
 | Measurement types: only `01` HR, `03` SpO2, `08` stress, `0a` HRV, `0b` temperature. Blood pressure (`02`), ECG, blood sugar never | `core/.../Protocol.kt` `PERMITTED_MEASURE_TYPES` |
 | Raw stream: only `a1 04 04`, `a1 04`, `a1 05`, `a1 02`. Stop with `a1 05` (only it releases the PPG sensor) | `core/.../Protocol.kt` `isPermittedV1` comment |
 | Tap modes written: only `00, 01, 05, 06, 07, 0a`; the engine refuses others before the adapter, the builder refuses them again | `Protocol.TAP_MODES`, `app/.../gesture/engine/Resolver.kt` |
-| Commands known only from the RT09CR2 firmware analysis (`a0` hardware status, probe reads, app-started workouts) go only to rings whose DIS hardware string starts with `RT09CR2` | `Protocol.isVerifiedFirmwareFamily`; uses in `app/.../RingController.kt`, `app/.../sync/SyncEngine.kt` |
+| Commands known only from the RT09CR2 firmware analysis go only to rings whose DIS hardware string starts with `RT09CR2`: `a0`, `93`, `9e`, `3c`, `48`, `77`, `c3`, the profile (`0a`), the goals write (`21 02`), tap mode and shake (`3b`, `02`), `bc 5a`, `bc 11`, `bc 12`, `bc 41`, `bc 43` and the naps form of `bc 27`. One exception: "Stop and save" on the Developer screen sends `77 04` to any connected ring. The allow-list does not check the ring model, so every new caller must | `Protocol.isVerifiedFirmwareFamily`; uses in `app/.../RingController.kt`, `app/.../sync/SyncEngine.kt`. Gestures: `GestureEngine.hardwareSupported` in `app/.../gesture/engine/GestureEngine.kt`, checked again in `app/.../service/GestureRingAdapter.kt` |
 | The temperature measurement (`69 0b`) goes only to a ring whose hardware string maps to R09. Nightly finger temperature is computed for R09 only | `app/.../sensors/MeasureSession.kt` `temperatureAllowed`, `core/.../science/night/NightTemperature.kt`, `app/.../science/ScienceEngine.kt` `hasTemperatureSensor` |
 | Sync sends one request at a time; a refused request is never sent again in that sync | `app/.../sync/SyncEngine.kt` header |
 | `desired` ring settings null = a sync writes no setting | `app/.../settings/AppSettings.kt` |
@@ -400,6 +405,9 @@ Source: `app/.../sync/SyncEngine.kt`. One request at a time, in this order:
 12. `15`, `37`, `39`.
 13. Midnight check.
 14. `c3 02`, finish.
+
+On a ring that is not `RT09CR2*` the sync skips identity (step 2), the `0a` and `3b` reads, the goals and profile
+writes, `48`, `bc 11`, `bc 41` / `bc 43` and `c3`. It asks `bc 27` without naps and uses `43` instead of `bc 12`.
 
 Modes QUICK / REGULAR / FULL (`app/.../sync/SyncPlan.kt`; FULL depth 15 days; FULL again after 7 days).
 
